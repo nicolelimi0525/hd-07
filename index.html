@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT HUB | 사내 프로젝트 참여 플랫폼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071a3d;--blue:#174fcb;--point:#39d3ff;--white:#fff;--line:#dce5f3}
+*{box-sizing:border-box}body{margin:0;font-family:'Nanum Gothic',sans-serif;color:#14213d;background:#f5f8fc}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+header{height:72px;background:rgba(7,26,61,.94);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.logo{font-weight:800;font-size:21px}.logo b{color:var(--point)}nav{display:flex;gap:25px;font-size:14px}.auth button{border:1px solid #ffffff55;background:transparent;color:#fff;padding:9px 13px;border-radius:7px;margin-left:6px}.auth .join{background:var(--blue);border-color:var(--blue)}
+.hero{min-height:570px;position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;padding:70px 10%;background:linear-gradient(120deg,#061632,#0a2558 48%,#123f9e)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;animation:float 10s infinite ease-in-out}.o1{width:430px;height:430px;background:#1558e8;right:-100px;top:-80px}.o2{width:280px;height:280px;background:#16c8ff;left:42%;bottom:-160px;animation-delay:-3s}.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;animation:move 12s linear infinite}
+.hero>*:not(.orb):not(.grid){position:relative;z-index:1}.eyebrow{color:var(--point);font-size:13px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.15;margin:17px 0}.hero p{max-width:650px;color:#d7e3fa;line-height:1.8}.cta{display:flex;gap:10px;margin-top:28px}.cta button{padding:14px 21px;border:0;border-radius:8px;font-weight:bold}.primary{background:var(--point);color:var(--navy)}.secondary{background:#ffffff15;color:#fff;border:1px solid #ffffff55!important}
+section{padding:70px 8%;max-width:1500px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section-head h2{margin:0;color:var(--navy);font-size:28px}.section-head p{color:#6b778c;font-size:14px}
+.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px;transition:.25s}.card:hover{transform:translateY(-6px);box-shadow:0 16px 30px #12345618}.icon{font-size:28px}.card h3{color:var(--navy)}.card p{font-size:13px;color:#667085;line-height:1.7}.go{color:var(--blue);font-weight:bold;font-size:13px}
+.guide{background:var(--navy);color:#fff;max-width:none;padding:70px 8%}.guide-inner{max-width:1300px;margin:auto}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:25px;background:#ffffff0b;border:1px solid #ffffff18;border-radius:12px}.num{color:var(--point);font-weight:800;font-size:12px}.step h3{margin:12px 0}.step p{font-size:13px;color:#c9d7ef;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center}.modal.on{display:flex}.modal-box{width:min(420px,92vw);background:#fff;padding:28px;border-radius:15px;position:relative}.modal-box h3{color:var(--navy)}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:22px}.modal input{width:100%;padding:13px;margin:7px 0;border:1px solid var(--line);border-radius:7px}.submit{width:100%;padding:13px;background:var(--blue);color:#fff;border:0;border-radius:7px;margin-top:8px}
+#status{font-size:12px;margin-top:10px;color:#566}
+footer{background:#041126;color:#94a8c8;padding:25px 8%;font-size:12px}
+@keyframes float{50%{transform:translate(-50px,45px) scale(1.12)}}@keyframes move{to{background-position:48px 48px}}
+@media(max-width:850px){nav{display:none}.board-grid,.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.board-grid,.steps{grid-template-columns:1fr}.hero{min-height:620px}}
+</style>
+</head>
+<body>
+<header><div class="logo">PROJECT <b>HUB</b></div><nav><a href="#boards">게시판</a><a href="#guide">참여안내</a></nav><div class="auth"><button onclick="openAuth('login')">로그인</button><button class="join" onclick="openAuth('signup')">회원가입</button></div></header>
+<main>
+<section class="hero"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div><div><div class="eyebrow">INTERNAL PROJECT PLATFORM</div><h1>함께 만들고,<br>함께 공유하는 프로젝트</h1><p>사내 프로젝트의 소식과 자료, 자유로운 아이디어, 현장 이야기를 하나의 플랫폼에서 운영합니다.</p><div class="cta"><button class="primary" onclick="openAuth('signup')">프로젝트 참여하기</button><button class="secondary" onclick="document.querySelector('#guide').scrollIntoView()">참여 방법 보기</button></div></div></section>
+<section id="boards"><div class="section-head"><div><h2>PROJECT BOARD</h2><p>목적에 맞는 4가지 콘텐츠 공간</p></div></div>
+<div class="board-grid">
+<div class="card"><div class="icon">📢</div><h3>공지사항</h3><p>프로젝트 일정, 주요 공지 및 운영 소식을 확인합니다.</p><a class="go" href="board.html?type=notice">바로가기 →</a></div>
+<div class="card"><div class="icon">📰</div><h3>자유게시판</h3><p>카드형 웹진 레이아웃으로 프로젝트 이야기와 의견을 공유합니다.</p><a class="go" href="board.html?type=free">바로가기 →</a></div>
+<div class="card"><div class="icon">📁</div><h3>자료실</h3><p>프로젝트 관련 문서와 참고자료를 업로드하고 관리합니다.</p><a class="go" href="board.html?type=archive">바로가기 →</a></div>
+<div class="card"><div class="icon">🖼️</div><h3>갤러리</h3><p>현장 사진과 프로젝트 결과물을 이미지 중심으로 기록합니다.</p><a class="go" href="board.html?type=gallery">바로가기 →</a></div>
+</div></section>
+<section class="guide" id="guide"><div class="guide-inner"><div class="section-head"><div><h2 style="color:white">HOW TO JOIN</h2><p style="color:#b9c9e4">간결한 회원가입 후 바로 참여할 수 있습니다.</p></div></div><div class="steps"><div class="step"><div class="num">STEP 01</div><h3>회원가입</h3><p>이메일과 비밀번호로 계정을 생성합니다.</p></div><div class="step"><div class="num">STEP 02</div><h3>로그인</h3><p>인증 후 게시글 작성 및 자료 공유 권한을 사용합니다.</p></div><div class="step"><div class="num">STEP 03</div><h3>프로젝트 참여</h3><p>공지 확인, 자유 의견 작성, 자료 업로드와 갤러리 등록을 시작합니다.</p></div></div></div></section>
+</main>
+<div class="modal" id="authModal"><div class="modal-box"><button class="close" onclick="closeAuth()">×</button><h3 id="authTitle"></h3><input id="email" type="email" placeholder="이메일"><input id="password" type="password" placeholder="비밀번호 (6자 이상)"><button class="submit" onclick="submitAuth()">계속하기</button><div id="status"></div></div></div>
+<footer>PROJECT HUB · Internal Project Communication Platform</footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabaseUrl='https://hplwntlprniklwvcbeeb.supabase.co';
+const supabaseKey='sb_publishable_NEB8qNm1pA8gye1T72Rsrg_QFtkpAzD';
+const supabase=createClient(supabaseUrl,supabaseKey);
+let mode='login';
+window.openAuth=(m)=>{mode=m;document.getElementById('authTitle').textContent=m==='signup'?'회원가입':'로그인';document.getElementById('authModal').classList.add('on')};
+window.closeAuth=()=>document.getElementById('authModal').classList.remove('on');
+window.submitAuth=async()=>{const email=document.getElementById('email').value,password=document.getElementById('password').value,status=document.getElementById('status');status.textContent='처리 중...';let r=mode==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});status.textContent=r.error?r.error.message:(mode==='signup'?'가입 요청이 완료되었습니다. 이메일 인증 설정을 확인하세요.':'로그인되었습니다.');if(!r.error&&mode==='login')setTimeout(closeAuth,700)};
+</script>
+</body></html>
